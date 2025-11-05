@@ -317,20 +317,20 @@ export default function CityHunterGame() {
   if (gameState === "start") {
     return (
       <div className="min-h-screen bg-gradient-to-br from-blue-600 to-purple-700 flex items-center justify-center p-4">
-        <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-2xl w-full">
-          <h1 className="text-5xl font-bold text-center mb-4 text-gray-800">
+        <div className="bg-white rounded-2xl shadow-2xl p-4 sm:p-8 max-w-2xl w-full">
+          <h1 className="text-3xl sm:text-5xl font-bold text-center mb-3 sm:mb-4 text-gray-800">
             🗺️ City Hunter
           </h1>
-          <p className="text-xl text-center text-gray-600 mb-8">
+          <p className="text-lg sm:text-xl text-center text-gray-600 mb-6 sm:mb-8">
             Location Scavenger Hunt
           </p>
 
           {/* Difficulty Selection */}
-          <div className="mb-8">
-            <h2 className="text-2xl font-semibold mb-4 text-gray-800 text-center">
+          <div className="mb-6 sm:mb-8">
+            <h2 className="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4 text-gray-800 text-center">
               Choose Difficulty:
             </h2>
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
               {(Object.keys(DIFFICULTY_SETTINGS) as Difficulty[]).map(
                 (diff) => {
                   const diffSettings = DIFFICULTY_SETTINGS[diff];
@@ -338,20 +338,22 @@ export default function CityHunterGame() {
                     <button
                       key={diff}
                       onClick={() => setDifficulty(diff)}
-                      className={`p-4 rounded-xl border-2 transition-all ${
+                      className={`p-3 sm:p-4 rounded-xl border-2 transition-all ${
                         difficulty === diff
-                          ? "border-blue-600 bg-blue-50 scale-105"
+                          ? "border-blue-600 bg-blue-50 sm:scale-105"
                           : "border-gray-300 hover:border-blue-400"
                       }`}
                     >
-                      <div className="text-3xl mb-2">{diffSettings.emoji}</div>
-                      <div className="font-bold text-gray-800">
+                      <div className="text-2xl sm:text-3xl mb-1 sm:mb-2">
+                        {diffSettings.emoji}
+                      </div>
+                      <div className="font-bold text-gray-800 text-sm sm:text-base">
                         {diffSettings.label}
                       </div>
-                      <div className="text-sm text-gray-600">
+                      <div className="text-xs sm:text-sm text-gray-600">
                         {diffSettings.rounds} rounds
                       </div>
-                      <div className="text-sm text-gray-600">
+                      <div className="text-xs sm:text-sm text-gray-600">
                         {diffSettings.time}s each
                       </div>
                     </button>
@@ -361,29 +363,29 @@ export default function CityHunterGame() {
             </div>
           </div>
 
-          <div className="bg-blue-50 rounded-lg p-6 mb-8">
-            <h2 className="text-2xl font-semibold mb-4 text-gray-800">
+          <div className="bg-blue-50 rounded-lg p-4 sm:p-6 mb-6 sm:mb-8">
+            <h2 className="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4 text-gray-800">
               How to Play:
             </h2>
-            <ul className="space-y-3 text-gray-700">
+            <ul className="space-y-2 sm:space-y-3 text-sm sm:text-base text-gray-700">
               <li className="flex items-start">
-                <span className="text-2xl mr-3">📍</span>
+                <span className="text-xl sm:text-2xl mr-2 sm:mr-3">📍</span>
                 <span>Read the clue about a famous landmark</span>
               </li>
               <li className="flex items-start">
-                <span className="text-2xl mr-3">🗺️</span>
+                <span className="text-xl sm:text-2xl mr-2 sm:mr-3">🗺️</span>
                 <span>Click on the map to place your guess</span>
               </li>
               <li className="flex items-start">
-                <span className="text-2xl mr-3">⏱️</span>
+                <span className="text-xl sm:text-2xl mr-2 sm:mr-3">⏱️</span>
                 <span>Race against time to maximize your score</span>
               </li>
               <li className="flex items-start">
-                <span className="text-2xl mr-3">💡</span>
+                <span className="text-xl sm:text-2xl mr-2 sm:mr-3">💡</span>
                 <span>Use hints if needed (50% score penalty)</span>
               </li>
               <li className="flex items-start">
-                <span className="text-2xl mr-3">🔥</span>
+                <span className="text-xl sm:text-2xl mr-2 sm:mr-3">🔥</span>
                 <span>Build streaks for accurate guesses!</span>
               </li>
             </ul>
@@ -391,26 +393,26 @@ export default function CityHunterGame() {
 
           {/* High Scores */}
           {highScores.length > 0 && (
-            <div className="mb-6">
+            <div className="mb-4 sm:mb-6">
               <button
                 onClick={() => setShowStats(!showStats)}
-                className="w-full text-left p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                className="w-full text-left p-3 sm:p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
               >
                 <div className="flex justify-between items-center">
-                  <span className="font-semibold text-gray-800">
+                  <span className="font-semibold text-sm sm:text-base text-gray-800">
                     🏆 High Scores
                   </span>
                   <span className="text-gray-500">{showStats ? "▼" : "►"}</span>
                 </div>
               </button>
               {showStats && (
-                <div className="mt-2 bg-gray-50 rounded-lg p-4 max-h-48 overflow-y-auto">
+                <div className="mt-2 bg-gray-50 rounded-lg p-3 sm:p-4 max-h-48 overflow-y-auto">
                   {highScores.slice(0, 5).map((score, index) => (
                     <div
                       key={index}
                       className="flex justify-between items-center py-2 border-b border-gray-200 last:border-0"
                     >
-                      <span className="text-gray-700">
+                      <span className="text-sm sm:text-base text-gray-700">
                         {index + 1}.{" "}
                         {DIFFICULTY_SETTINGS[score.difficulty].emoji}{" "}
                         {score.score} pts
@@ -426,10 +428,10 @@ export default function CityHunterGame() {
           )}
 
           {/* Settings */}
-          <div className="mb-6 flex justify-center items-center space-x-4">
+          <div className="mb-4 sm:mb-6 flex justify-center items-center space-x-4">
             <button
               onClick={() => setSoundEnabled(!soundEnabled)}
-              className={`px-4 py-2 rounded-lg transition-colors ${
+              className={`px-3 sm:px-4 py-2 rounded-lg transition-colors text-sm sm:text-base ${
                 soundEnabled
                   ? "bg-blue-100 text-blue-700"
                   : "bg-gray-100 text-gray-500"
@@ -441,7 +443,7 @@ export default function CityHunterGame() {
 
           <button
             onClick={() => startGame()}
-            className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white text-xl font-bold py-4 px-8 rounded-xl hover:from-blue-700 hover:to-purple-700 transition-all transform hover:scale-105 shadow-lg"
+            className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white text-lg sm:text-xl font-bold py-3 sm:py-4 px-6 sm:px-8 rounded-xl hover:from-blue-700 hover:to-purple-700 transition-all transform hover:scale-105 shadow-lg"
           >
             Start Game 🚀
           </button>
@@ -458,49 +460,53 @@ export default function CityHunterGame() {
 
     return (
       <div className="min-h-screen bg-gradient-to-br from-green-600 to-blue-700 flex items-center justify-center p-4">
-        <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-4xl w-full">
-          <h1 className="text-5xl font-bold text-center mb-4 text-gray-800">
+        <div className="bg-white rounded-2xl shadow-2xl p-4 sm:p-8 max-w-4xl w-full">
+          <h1 className="text-3xl sm:text-5xl font-bold text-center mb-3 sm:mb-4 text-gray-800">
             {isNewRecord ? "🏆 NEW RECORD!" : "🎉 Game Complete!"}
           </h1>
 
-          <div className="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-xl p-6 mb-8 text-center">
-            <p className="text-white text-2xl mb-2">Final Score</p>
-            <p className="text-white text-6xl font-bold">{totalScore}</p>
-            <p className="text-white text-xl mt-2">
+          <div className="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-xl p-4 sm:p-6 mb-6 sm:mb-8 text-center">
+            <p className="text-white text-lg sm:text-2xl mb-2">Final Score</p>
+            <p className="text-white text-4xl sm:text-6xl font-bold">
+              {totalScore}
+            </p>
+            <p className="text-white text-base sm:text-xl mt-2">
               Average: {avgScore} points per round
             </p>
             {bestStreak > 0 && (
-              <p className="text-white text-lg mt-2">
+              <p className="text-white text-sm sm:text-lg mt-2">
                 🔥 Best Streak: {bestStreak} rounds
               </p>
             )}
           </div>
 
-          <div className="mb-8 max-h-96 overflow-y-auto">
-            <h2 className="text-2xl font-semibold mb-4 text-gray-800">
+          <div className="mb-6 sm:mb-8 max-h-96 overflow-y-auto">
+            <h2 className="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4 text-gray-800">
               Round Summary:
             </h2>
-            <div className="space-y-3">
+            <div className="space-y-2 sm:space-y-3">
               {roundResults.map((result, index) => (
                 <div
                   key={index}
-                  className="bg-gray-50 rounded-lg p-4 flex justify-between items-center"
+                  className="bg-gray-50 rounded-lg p-3 sm:p-4 flex justify-between items-center gap-2"
                 >
-                  <div>
-                    <p className="font-semibold text-gray-800">
+                  <div className="flex-1 min-w-0">
+                    <p className="font-semibold text-sm sm:text-base text-gray-800 truncate">
                       Round {index + 1}: {result.location.name}
                     </p>
                     {result.guessedCoordinates ? (
-                      <p className="text-sm text-gray-600">
+                      <p className="text-xs sm:text-sm text-gray-600">
                         {getAccuracyRating(result.distance)} •{" "}
                         {result.distance.toFixed(0)} km away
                       </p>
                     ) : (
-                      <p className="text-sm text-red-600">No guess made</p>
+                      <p className="text-xs sm:text-sm text-red-600">
+                        No guess made
+                      </p>
                     )}
                   </div>
-                  <div className="text-right">
-                    <p className="text-2xl font-bold text-blue-600">
+                  <div className="text-right shrink-0">
+                    <p className="text-xl sm:text-2xl font-bold text-blue-600">
                       {result.score}
                     </p>
                     <p className="text-xs text-gray-500">{result.timeSpent}s</p>
@@ -512,7 +518,7 @@ export default function CityHunterGame() {
 
           <button
             onClick={() => startGame()}
-            className="w-full bg-gradient-to-r from-green-600 to-blue-600 text-white text-xl font-bold py-4 px-8 rounded-xl hover:from-green-700 hover:to-blue-700 transition-all transform hover:scale-105 shadow-lg"
+            className="w-full bg-gradient-to-r from-green-600 to-blue-600 text-white text-lg sm:text-xl font-bold py-3 sm:py-4 px-6 sm:px-8 rounded-xl hover:from-green-700 hover:to-blue-700 transition-all transform hover:scale-105 shadow-lg"
           >
             Play Again 🔄
           </button>
@@ -526,29 +532,31 @@ export default function CityHunterGame() {
     <APIProvider apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || ""}>
       <div className="h-screen flex flex-col">
         {/* Header */}
-        <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white p-4 shadow-lg">
-          <div className="max-w-7xl mx-auto flex justify-between items-center">
-            <div className="flex items-center space-x-6">
-              <h1 className="text-2xl font-bold">🗺️ City Hunter</h1>
-              <div className="bg-white/20 rounded-lg px-4 py-2">
-                <p className="text-sm">Round</p>
-                <p className="text-2xl font-bold">
+        <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white p-2 sm:p-4 shadow-lg">
+          <div className="max-w-7xl mx-auto flex justify-between items-center gap-2">
+            <div className="flex items-center gap-2 sm:gap-4 overflow-x-auto">
+              <h1 className="text-base sm:text-2xl font-bold whitespace-nowrap">
+                🗺️ City Hunter
+              </h1>
+              <div className="bg-white/20 rounded-lg px-2 sm:px-4 py-1 sm:py-2">
+                <p className="text-xs sm:text-sm">Round</p>
+                <p className="text-lg sm:text-2xl font-bold">
                   {currentRound + 1}/{settings.rounds}
                 </p>
               </div>
-              <div className="bg-white/20 rounded-lg px-4 py-2">
-                <p className="text-sm">Score</p>
-                <p className="text-2xl font-bold">{totalScore}</p>
+              <div className="bg-white/20 rounded-lg px-2 sm:px-4 py-1 sm:py-2">
+                <p className="text-xs sm:text-sm">Score</p>
+                <p className="text-lg sm:text-2xl font-bold">{totalScore}</p>
               </div>
               {streak > 1 && (
-                <div className="bg-orange-500/80 rounded-lg px-4 py-2 animate-pulse">
-                  <p className="text-sm">🔥 Streak</p>
-                  <p className="text-2xl font-bold">{streak}</p>
+                <div className="bg-orange-500/80 rounded-lg px-2 sm:px-4 py-1 sm:py-2 animate-pulse">
+                  <p className="text-xs sm:text-sm">🔥 Streak</p>
+                  <p className="text-lg sm:text-2xl font-bold">{streak}</p>
                 </div>
               )}
             </div>
             <div
-              className={`text-4xl font-bold ${
+              className={`text-2xl sm:text-4xl font-bold whitespace-nowrap ${
                 timeLeft <= 10 ? "text-red-300 animate-pulse" : ""
               }`}
             >
@@ -558,15 +566,15 @@ export default function CityHunterGame() {
         </div>
 
         {/* Main content */}
-        <div className="flex-1 flex">
+        <div className="flex-1 flex flex-col md:flex-row overflow-hidden">
           {/* Clue panel */}
-          <div className="w-96 bg-white border-r border-gray-200 p-6 flex flex-col overflow-y-auto">
-            <div className="mb-6">
-              <h2 className="text-2xl font-bold text-gray-800 mb-4">
+          <div className="w-full md:w-96 bg-white border-b md:border-b-0 md:border-r border-gray-200 p-4 sm:p-6 flex flex-col overflow-y-auto">
+            <div className="mb-4 sm:mb-6">
+              <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-3 sm:mb-4">
                 Find this location:
               </h2>
-              <div className="bg-blue-50 rounded-lg p-4 mb-4">
-                <p className="text-lg text-gray-700 leading-relaxed">
+              <div className="bg-blue-50 rounded-lg p-3 sm:p-4 mb-3 sm:mb-4">
+                <p className="text-sm sm:text-lg text-gray-700 leading-relaxed">
                   {currentLocation?.clue}
                 </p>
               </div>
@@ -574,18 +582,20 @@ export default function CityHunterGame() {
               {!showHint && gameState === "playing" && (
                 <button
                   onClick={() => setShowHint(true)}
-                  className="w-full bg-yellow-500 text-white py-2 px-4 rounded-lg hover:bg-yellow-600 transition-colors font-semibold"
+                  className="w-full bg-yellow-500 text-white py-2 px-4 rounded-lg hover:bg-yellow-600 transition-colors font-semibold text-sm sm:text-base"
                 >
                   💡 Show Hint (-50% score)
                 </button>
               )}
 
               {showHint && (
-                <div className="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded">
-                  <p className="text-sm text-yellow-700 font-semibold mb-1">
+                <div className="bg-yellow-50 border-l-4 border-yellow-500 p-3 sm:p-4 rounded">
+                  <p className="text-xs sm:text-sm text-yellow-700 font-semibold mb-1">
                     Hint:
                   </p>
-                  <p className="text-gray-700">{currentLocation?.hint}</p>
+                  <p className="text-sm sm:text-base text-gray-700">
+                    {currentLocation?.hint}
+                  </p>
                 </div>
               )}
             </div>
@@ -595,7 +605,7 @@ export default function CityHunterGame() {
                 <button
                   onClick={handleSubmitGuess}
                   disabled={!guessMarker}
-                  className={`w-full py-4 px-6 rounded-xl font-bold text-xl transition-all transform ${
+                  className={`w-full py-3 sm:py-4 px-4 sm:px-6 rounded-xl font-bold text-base sm:text-xl transition-all transform ${
                     guessMarker
                       ? "bg-gradient-to-r from-green-600 to-blue-600 text-white hover:scale-105 shadow-lg"
                       : "bg-gray-300 text-gray-500 cursor-not-allowed"
@@ -608,38 +618,42 @@ export default function CityHunterGame() {
 
             {gameState === "result" && roundResults[currentRound] && (
               <div className="mt-auto">
-                <div className="bg-gradient-to-r from-green-500 to-blue-500 rounded-xl p-6 text-white mb-4">
-                  <h3 className="text-2xl font-bold mb-2">Round Result</h3>
+                <div className="bg-gradient-to-r from-green-500 to-blue-500 rounded-xl p-4 sm:p-6 text-white mb-3 sm:mb-4">
+                  <h3 className="text-xl sm:text-2xl font-bold mb-2">
+                    Round Result
+                  </h3>
                   {roundResults[currentRound].guessedCoordinates ? (
                     <>
-                      <p className="text-4xl font-bold mb-2">
+                      <p className="text-3xl sm:text-4xl font-bold mb-2">
                         +{roundResults[currentRound].score} points
                       </p>
-                      <p className="text-lg">
+                      <p className="text-base sm:text-lg">
                         {getAccuracyRating(roundResults[currentRound].distance)}
                       </p>
-                      <p className="text-sm opacity-90">
+                      <p className="text-xs sm:text-sm opacity-90">
                         Distance:{" "}
                         {roundResults[currentRound].distance.toFixed(1)} km
                       </p>
-                      <p className="text-sm opacity-90">
+                      <p className="text-xs sm:text-sm opacity-90">
                         Time: {roundResults[currentRound].timeSpent}s
                       </p>
                       {difficulty !== "medium" && (
-                        <p className="text-sm opacity-90 mt-2">
+                        <p className="text-xs sm:text-sm opacity-90 mt-2">
                           {settings.emoji} {settings.label} mode (
                           {settings.scoreMultiplier}x)
                         </p>
                       )}
                     </>
                   ) : (
-                    <p className="text-xl">No guess made - 0 points</p>
+                    <p className="text-lg sm:text-xl">
+                      No guess made - 0 points
+                    </p>
                   )}
                 </div>
 
                 <button
                   onClick={handleNextRound}
-                  className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-4 px-6 rounded-xl font-bold text-xl hover:scale-105 transition-transform shadow-lg"
+                  className="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 sm:py-4 px-4 sm:px-6 rounded-xl font-bold text-base sm:text-xl hover:scale-105 transition-transform shadow-lg"
                 >
                   {currentRound + 1 < settings.rounds
                     ? "Next Round →"
@@ -650,7 +664,7 @@ export default function CityHunterGame() {
           </div>
 
           {/* Map */}
-          <div className="flex-1 relative">
+          <div className="flex-1 relative min-h-[300px] md:min-h-0">
             <Map
               defaultZoom={2}
               defaultCenter={{ lat: 20, lng: 0 }}
@@ -680,12 +694,12 @@ export default function CityHunterGame() {
             </Map>
 
             {showActualLocation && (
-              <div className="absolute top-4 left-1/2 transform -translate-x-1/2 bg-white rounded-lg shadow-lg p-4 max-w-md">
-                <p className="text-center">
-                  <span className="inline-block w-4 h-4 bg-blue-500 rounded-full mr-2"></span>
+              <div className="absolute top-2 sm:top-4 left-1/2 transform -translate-x-1/2 bg-white rounded-lg shadow-lg p-2 sm:p-4 max-w-[90%] sm:max-w-md">
+                <p className="text-center text-xs sm:text-base">
+                  <span className="inline-block w-3 h-3 sm:w-4 sm:h-4 bg-blue-500 rounded-full mr-1 sm:mr-2"></span>
                   <strong>Your guess</strong>
-                  <span className="mx-4">|</span>
-                  <span className="inline-block w-4 h-4 bg-red-500 rounded-full mr-2"></span>
+                  <span className="mx-2 sm:mx-4">|</span>
+                  <span className="inline-block w-3 h-3 sm:w-4 sm:h-4 bg-red-500 rounded-full mr-1 sm:mr-2"></span>
                   <strong>{currentLocation.name}</strong>
                 </p>
               </div>
